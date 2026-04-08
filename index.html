@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Simulador DS1</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body {
+      font-family: Arial;
+      padding: 20px;
+      background: #f4f4f4;
+    }
+    h1 {
+      color: #2c3e50;
+    }
+    input, select, button {
+      display: block;
+      margin: 10px 0;
+      padding: 10px;
+      width: 100%;
+      max-width: 300px;
+    }
+    button {
+      background: #27ae60;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+<h1>Simulador Subsidio DS1</h1>
+
+<label>Tramo:</label>
+<select id="tramo">
+  <option value="1">Tramo 1</option>
+  <option value="2">Tramo 2</option>
+  <option value="3">Tramo 3</option>
+</select>
+
+<label>Ahorro (UF):</label>
+<input type="number" id="ahorro">
+
+<button onclick="calcular()">Calcular Puntaje</button>
+
+<h2 id="resultado"></h2>
+
+<script>
+function calcular() {
+  let tramo = parseInt(document.getElementById("tramo").value);
+  let ahorro = parseFloat(document.getElementById("ahorro").value);
+
+  let minimo = tramo === 1 ? 30 : tramo === 2 ? 40 : 80;
+  let exceso = ahorro - minimo;
+
+  let puntaje = 0;
+
+  if (exceso > 0) {
+    if (tramo === 3) {
+      if (exceso <= 60) puntaje += exceso * 2;
+      else if (exceso <= 110) puntaje += 60*2 + (exceso-60)*1;
+      else if (exceso <= 160) puntaje += 60*2 + 50*1 + (exceso-110)*0.5;
+      else puntaje += 60*2 + 50*1 + 50*0.5 + (exceso-160)*0.05;
+    } else {
+      if (exceso <= 60) puntaje += exceso * 4;
+      else if (exceso <= 110) puntaje += 60*4 + (exceso-60)*2;
+      else if (exceso <= 160) puntaje += 60*4 + 50*2 + (exceso-110)*1;
+      else puntaje += 60*4 + 50*2 + 50*1 + (exceso-160)*0.05;
+    }
+  }
+
+  document.getElementById("resultado").innerText =
+    "Puntaje estimado: " + puntaje.toFixed(2);
+}
+</script>
+
+</body>
+</html>
